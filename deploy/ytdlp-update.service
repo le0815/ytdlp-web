@@ -1,0 +1,7 @@
+[Unit]
+Description=Update yt-dlp for ytdlp-web
+
+[Service]
+Type=oneshot
+ExecStart=/opt/ytdlp-web/venv/bin/pip install -q -U "yt-dlp[default]"
+ExecStartPost=/bin/systemctl restart ytdlp-web.service
